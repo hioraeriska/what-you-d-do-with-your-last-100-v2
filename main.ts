@@ -1,16 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
-void inputDir;
+const opening = "$19 on my grandma Rosa's favorite peach pie";
+const middle = " from the bakery on 5th, because she turns 90 Friday";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
 
-const piePart =
-  "$19 on my grandma Rosa's favorite peach pie from the ";
-const bakeryPart =
-  "bakery on 5th, because she turns 90 Friday and still ";
-const rememberedPart = "asks if anyone remembered.";
-const line = piePart + bakeryPart + rememberedPart;
-
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
+const closing = " and still asks if anyone remembered.";
+const line = [opening, middle, closing].join("");
+writeFileSync(join(outDir, "entry.txt"), line + "\n");
